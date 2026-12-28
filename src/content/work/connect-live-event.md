@@ -11,6 +11,24 @@ tags:
   - Realtime
   - Privatprojekt
 
+# Zahlen aus dem Projekt selbst — keine Schätzungen.
+impact:
+  metrics:
+    - value: 160
+      label: gleichzeitige Gäste am Event, per QR-Code ohne Installation
+    - value: 300
+      label: simulierte Gäste im selbst gebauten Lasttest
+  comparisons:
+    - label: Teilnahme
+      before: App-Installation nötig
+      after: QR-Code scannen, fertig
+    - label: Netzlast pro Antwort
+      before: an alle 160 Geräte verteilt
+      after: nur das Host-Gerät abonniert den Antwortstrom
+    - label: Belastungsprobe
+      before: am Eventabend
+      after: vorab mit 300 simulierten Gästen gefahren
+
 # Macht den Eintrag zusätzlich zu einem Lebenslauf-Eintrag. Siehe DOKUMENTATION.md.
 sideProject:
   name: Connect — Live-Event-App
