@@ -331,9 +331,11 @@ export const meta = {
 	availability: '100%',
 	/**
 	 * Frühestes Eintrittsdatum als ISO-Datum (JJJJ-MM-TT).
-	 * Leerer String = kein Verfügbarkeitshinweis auf der Startseite.
+	 * Leer = kein Verfügbarkeitshinweis auf der Startseite — aktuell gewollt.
+	 * Sobald du wieder offen für Gespräche bist, hier ein Datum eintragen,
+	 * z.B. '2027-06-01'. Der grüne Hinweis erscheint dann von selbst.
 	 */
-	availableFrom: '2026-09-01',
+	availableFrom: '',
 	noticePeriod: '3 Monate',
 	references: 'auf Wunsch',
 	interests: 'Technik & Heimwerken, Sport, ehrenamtliche Mitarbeit',

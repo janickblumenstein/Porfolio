@@ -42,17 +42,24 @@ Alles andere — Startseite, beide Lebenslauf-Fassungen, Navigation, Fussbereich
 In `cv.ts` steht nur ein Datum:
 
 ```ts
-availableFrom: '2026-09-01',   // JJJJ-MM-TT
+availableFrom: '',   // JJJJ-MM-TT, oder leer für keinen Hinweis
 ```
 
 Daraus wird der Text selbst gebaut — damit auf der Seite nie ein Termin steht,
 der längst vorbei ist:
 
-* Datum liegt **in der Zukunft** → „100% ab 01.09.2026"
+* Feld ist **leer** (`''`) → gar kein Hinweis ← **aktuell eingestellt**
+* Datum liegt **in der Zukunft** → „100% ab 01.06.2027"
 * Datum liegt **in der Vergangenheit** → „100% — ab sofort verfügbar"
-* Feld ist **leer** (`''`) → gar kein Hinweis
 
-Wenn du nicht mehr suchst, setz das Feld auf `''`.
+Der Hinweis ist derzeit bewusst aus: Ein grüner „verfügbar"-Punkt auf einer
+öffentlichen Seite liest auch dein jetziger Arbeitgeber. Sobald du wieder offen
+für Gespräche bist, trägst du hier ein Datum ein — der Hinweis erscheint dann
+von selbst, ohne dass du sonst etwas anfassen musst.
+
+**Achte dabei auf `noticePeriod`:** Steht dort „3 Monate", passt „ab sofort
+verfügbar" nicht dazu. Setz in dem Fall ein Datum, das deine Kündigungsfrist
+berücksichtigt.
 
 ---
 
