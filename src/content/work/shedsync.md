@@ -12,6 +12,14 @@ tags:
   - Android
   - Privatprojekt
 
+# Kennzahlen — eintragen, sobald du sie belegen kannst. Siehe DOKUMENTATION.md.
+# impact:
+#   metrics:
+#     - value: "?"
+#       label: erfasste Gegenstände
+#     - value: "?"
+#       label: Lagerorte in der Hierarchie
+
 # Macht den Eintrag zusätzlich zu einem Lebenslauf-Eintrag. Siehe DOKUMENTATION.md.
 sideProject:
   name: ShedSync

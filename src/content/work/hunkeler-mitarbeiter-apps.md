@@ -15,7 +15,7 @@ context:
   organization: Müller Martini Wikon
   role: Projektleitung & Umsetzung
   period: 2024
-  # scale: rund 250 Mitarbeitende     ← Zahl eintragen, sobald bekannt
+  # scale: "?"                        ← Nutzerkreis eintragen, sobald bekannt
 
 # ─────────────────────────────────────────────────────────────────
 #  Wirkung — erscheint als hervorgehobener Block zuoberst.
@@ -24,10 +24,10 @@ context:
 # ─────────────────────────────────────────────────────────────────
 impact:
   # metrics:
-  #   - value: rund 250
+  #   - value: "?"
   #     label: Mitarbeitende nutzen die Apps täglich
-  #   - value: −80 %
-  #     label: weniger Rückfragen bei HR
+  #   - value: "?"
+  #     label: Servicetechniker im Aussendienst
   comparisons:
     - label: Ferienantrag
       before: mehrere Tage Durchlaufzeit
