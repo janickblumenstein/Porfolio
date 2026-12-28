@@ -11,7 +11,7 @@
 //  Siehe DOKUMENTATION.md.
 // =============================================================================
 
-import { getCollection } from 'astro:content';
+import { type CollectionEntry, getCollection } from 'astro:content';
 
 export interface SideProject {
 	/** Kurzname für CV und Karten. */
@@ -27,6 +27,37 @@ export interface SideProject {
 	stack: string[];
 	liveUrl?: string;
 	repoUrl?: string;
+}
+
+/**
+ * Beruflich oder privat? Wird nicht gepflegt, sondern abgeleitet: Wer einen
+ * `sideProject`-Block hat, ist ein Eigenprojekt — alles andere Auftragsarbeit.
+ */
+export function getProjectKind(entry: WorkEntry): 'beruflich' | 'privat' {
+	return entry.data.sideProject ? 'privat' : 'beruflich';
+}
+
+type WorkEntry = CollectionEntry<'work'>;
+
+export interface GroupedProjects {
+	beruflich: WorkEntry[];
+	privat: WorkEntry[];
+}
+
+/**
+ * Alle Projekte, nach Kontext gruppiert und innerhalb der Gruppe chronologisch
+ * absteigend. Berufliche Projekte stehen bewusst zuerst: Wer die Seite im
+ * Bewerbungskontext liest, sucht zuerst Auftragsarbeit.
+ */
+export async function getGroupedProjects(): Promise<GroupedProjects> {
+	const entries = await getCollection('work');
+	const byDate = (a: WorkEntry, b: WorkEntry) =>
+		b.data.publishDate.valueOf() - a.data.publishDate.valueOf();
+
+	return {
+		beruflich: entries.filter((e) => getProjectKind(e) === 'beruflich').sort(byDate),
+		privat: entries.filter((e) => getProjectKind(e) === 'privat').sort(byDate),
+	};
 }
 
 export async function getSideProjects(): Promise<SideProject[]> {

@@ -35,6 +35,51 @@ export const collections = {
 			// NEU: Aspect Ratio für die Showcase auf der Detailseite (z.B. '9 / 16' für Mobile).
 			showcaseAspectRatio: z.string().optional(),
 
+			// Kontext des Projekts — wird auf der Projektkarte und der Detailseite
+			// angezeigt, damit Lesende sofort einordnen können, in welchem Rahmen
+			// es entstanden ist. Bei privaten Projekten (`sideProject`) wird das
+			// automatisch gesetzt und darf hier weggelassen werden.
+			context: z
+				.object({
+					/** Auftraggeber bzw. Arbeitgeber, z.B. 'Müller Martini Wikon'. */
+					organization: z.string(),
+					/** Eigene Rolle im Projekt, z.B. 'Projektleitung & Umsetzung'. */
+					role: z.string(),
+					/** Zeitraum, z.B. '2024–2025'. Eine blosse Jahreszahl geht auch. */
+					period: z.coerce.string(),
+					/** Grösse des Nutzerkreises, z.B. 'rund 250 Mitarbeitende'. */
+					scale: z.string().optional(),
+				})
+				.optional(),
+
+			// Wirkung in Zahlen. Erscheint als hervorgehobener Block zuoberst auf der
+			// Detailseite — das Erste, was eine Personalverantwortliche sieht.
+			// `metrics` sind die grossen Kennzahlen, `comparisons` die Vorher/Nachher-
+			// Gegenüberstellung. Beides optional.
+			impact: z
+				.object({
+					metrics: z
+						.array(
+							z.object({
+								/** Die Zahl selbst, z.B. '−80 %' oder 'rund 250'. */
+								value: z.coerce.string(),
+								/** Worauf sie sich bezieht, z.B. 'weniger Rückfragen'. */
+								label: z.string(),
+							})
+						)
+						.optional(),
+					comparisons: z
+						.array(
+							z.object({
+								label: z.string(),
+								before: z.coerce.string(),
+								after: z.coerce.string(),
+							})
+						)
+						.optional(),
+				})
+				.optional(),
+
 			// Privates Projekt: Dieser Block macht aus einem Eintrag zusätzlich einen
 			// Lebenslauf-Eintrag. Steht er hier, erscheint das Projekt automatisch im
 			// CV (beide Fassungen) und in der Sektion "Aus eigenem Antrieb" auf der

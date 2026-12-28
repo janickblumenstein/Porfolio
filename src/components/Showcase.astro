@@ -54,9 +54,16 @@ interface Props {
 	aspectRatio?: string;
 }
 
-const { title, intro, scenes, aspectRatio = '4 / 3' } = Astro.props;
+const { title, intro, scenes: allScenes, aspectRatio = '4 / 3' } = Astro.props;
+
+// Szenen ohne Bild zeigen einen "Asset folgt"-Platzhalter. Beim lokalen
+// Arbeiten ist das eine nützliche Merkhilfe — auf der veröffentlichten Seite
+// teilt es Besuchenden aber vor allem mit, dass hier etwas fehlt. Deshalb:
+// im Build nur Szenen mit Medien, im `astro dev` alle.
+const scenes = import.meta.env.DEV ? allScenes : allScenes.filter((scene) => scene.media);
 ---
 
+{scenes.length > 0 && (
 <section class="showcase" aria-labelledby="showcase-heading">
 	{
 		(title || intro) && (
@@ -160,6 +167,7 @@ const { title, intro, scenes, aspectRatio = '4 / 3' } = Astro.props;
 		</div>
 	</div>
 </section>
+)}
 
 <style define:vars={{ aspect: aspectRatio }}>
 	.showcase {

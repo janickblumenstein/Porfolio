@@ -1,8 +1,8 @@
 ---
 title: Digitalisierung des strategischen Einkaufs
 publishDate: 2022-06-01 00:00:00
-img: /assets/stock-4.jpg
-img_alt: Power BI Dashboard mit Beschaffungs-Kennzahlen
+img: /assets/projects/einkauf-digitalisierung.svg
+img_alt: Abstrakte Darstellung eines Dashboards mit Beschaffungs-Kennzahlen
 description: |
   Aufbau von Projektmanagement-Tools, Reporting-Dashboards und automatisierten Workflows für den strategischen Einkauf bei Franke Kaffeemaschinen.
 tags:
@@ -10,6 +10,26 @@ tags:
   - Excel / VBA
   - Procurement
   - Microsoft 365
+
+context:
+  organization: Franke Kaffeemaschinen AG
+  role: Buyer Strategischer Einkauf
+  period: 2018–2023
+
+impact:
+  # metrics:
+  #   - value: "?"
+  #     label: analysiertes Beschaffungsvolumen
+  comparisons:
+    - label: Spend-Analysen
+      before: Excel-Auswertungen von Hand
+      after: Power-BI-Dashboard auf Live-Daten
+    - label: Lieferanten-Performance
+      before: punktuell abgefragt
+      after: laufend gemessen und sichtbar
+    - label: Projektbeschaffung
+      before: individuell je Projektleiter
+      after: einheitliche Vorlagen und Workflows
 ---
 
 ## Kontext

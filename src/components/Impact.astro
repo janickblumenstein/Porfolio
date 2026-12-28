@@ -1,0 +1,222 @@
+---
+// =============================================================================
+//  Impact — Wirkung eines Projekts in Zahlen
+//  ---------------------------------------------------------------------------
+//  Steht zuoberst auf der Projekt-Detailseite. Zwei Teile, beide optional:
+//    metrics      — grosse Kennzahlen nebeneinander
+//    comparisons  — Vorher/Nachher-Gegenüberstellung
+//  Gespeist aus dem `impact`-Block im Frontmatter. Siehe DOKUMENTATION.md.
+// =============================================================================
+
+export interface Metric {
+	value: string;
+	label: string;
+}
+
+export interface Comparison {
+	label: string;
+	before: string;
+	after: string;
+}
+
+interface Props {
+	metrics?: Metric[];
+	comparisons?: Comparison[];
+}
+
+const { metrics = [], comparisons = [] } = Astro.props;
+const hasContent = metrics.length > 0 || comparisons.length > 0;
+---
+
+{
+	hasContent && (
+		<section class="impact" aria-label="Wirkung des Projekts">
+			{metrics.length > 0 && (
+				<ul class="metrics">
+					{metrics.map((metric) => (
+						<li>
+							<span class="metric-value">{metric.value}</span>
+							<span class="metric-label">{metric.label}</span>
+						</li>
+					))}
+				</ul>
+			)}
+
+			{comparisons.length > 0 && (
+				<table class="comparisons">
+					<thead>
+						<tr>
+							<th scope="col">Was</th>
+							<th scope="col">Vorher</th>
+							<th scope="col">Nachher</th>
+						</tr>
+					</thead>
+					<tbody>
+						{comparisons.map((row) => (
+							<tr>
+								<th scope="row">{row.label}</th>
+								<td class="before">{row.before}</td>
+								<td class="after">{row.after}</td>
+							</tr>
+						))}
+					</tbody>
+				</table>
+			)}
+		</section>
+	)
+}
+
+<style>
+	.impact {
+		display: flex;
+		flex-direction: column;
+		gap: 2rem;
+		padding: 1.75rem;
+		border: 1px solid var(--gray-800);
+		border-radius: 1.5rem;
+		background: var(--gradient-subtle);
+		box-shadow: var(--shadow-sm);
+	}
+
+	/* ---------- Kennzahlen ---------- */
+
+	.metrics {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+		gap: 1.5rem;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.metrics li {
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+	}
+
+	.metric-value {
+		font-family: var(--font-brand);
+		font-size: var(--text-3xl);
+		font-weight: 600;
+		line-height: 1.05;
+		color: var(--accent-regular);
+		background-image: var(--gradient-accent);
+		-webkit-background-clip: text;
+		background-clip: text;
+		-webkit-text-fill-color: transparent;
+		width: fit-content;
+	}
+
+	.metric-label {
+		font-size: var(--text-sm);
+		color: var(--gray-300);
+		text-wrap: balance;
+	}
+
+	/* ---------- Vorher / Nachher ---------- */
+
+	.comparisons {
+		width: 100%;
+		border-collapse: collapse;
+		font-size: var(--text-sm);
+		text-align: left;
+	}
+
+	.comparisons th,
+	.comparisons td {
+		padding: 0.75rem 0.5rem;
+		vertical-align: top;
+	}
+
+	.comparisons thead th {
+		font-size: var(--text-sm);
+		font-weight: 500;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--gray-400);
+		border-bottom: 1px solid var(--gray-800);
+		padding-bottom: 0.5rem;
+	}
+
+	/* Spalte "Was" */
+	.comparisons tbody th {
+		font-weight: 600;
+		color: var(--gray-0);
+		padding-left: 0;
+	}
+
+	.comparisons tbody tr + tr th,
+	.comparisons tbody tr + tr td {
+		border-top: 1px solid var(--gray-800);
+	}
+
+	.comparisons .before {
+		color: var(--gray-400);
+	}
+
+	.comparisons .after {
+		color: var(--gray-100);
+		font-weight: 500;
+	}
+
+	/* Auf schmalen Bildschirmen wird aus der Tabelle eine Kartenliste. */
+	@media (max-width: 36em) {
+		.comparisons thead {
+			display: none;
+		}
+
+		.comparisons,
+		.comparisons tbody,
+		.comparisons tr,
+		.comparisons th,
+		.comparisons td {
+			display: block;
+			width: 100%;
+		}
+
+		.comparisons tbody tr {
+			padding: 0.75rem 0;
+		}
+
+		.comparisons tbody tr + tr {
+			border-top: 1px solid var(--gray-800);
+		}
+
+		.comparisons tbody tr + tr th,
+		.comparisons tbody tr + tr td {
+			border-top: 0;
+		}
+
+		.comparisons td {
+			padding: 0.125rem 0;
+		}
+
+		.comparisons td::before {
+			display: inline-block;
+			min-width: 5.5rem;
+			color: var(--gray-400);
+			font-weight: 400;
+		}
+
+		.comparisons .before::before {
+			content: 'Vorher';
+		}
+
+		.comparisons .after::before {
+			content: 'Nachher';
+		}
+	}
+
+	@media (min-width: 50em) {
+		.impact {
+			padding: 2.5rem;
+			gap: 2.5rem;
+		}
+
+		.comparisons th,
+		.comparisons td {
+			font-size: var(--text-base);
+		}
+	}
+</style>

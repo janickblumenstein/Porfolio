@@ -3,6 +3,7 @@ import { type CollectionEntry, getCollection, render } from 'astro:content';
 
 import ContactCTA from '../../components/ContactCTA.astro';
 import Hero from '../../components/Hero.astro';
+import Impact from '../../components/Impact.astro';
 import Icon from '../../components/Icon.astro';
 import Pill from '../../components/Pill.astro';
 import Showcase from '../../components/Showcase.astro';
@@ -22,6 +23,29 @@ export async function getStaticPaths() {
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
+
+// Einordnung: Auftragsarbeit hat `context`, Eigenprojekte den `sideProject`-Block.
+const side = entry.data.sideProject;
+const context = entry.data.context ?? (side ? { organization: 'Eigenprojekt', role: side.role, period: side.period } : undefined);
+const facts = context
+	? [
+			{ label: 'Kontext', value: context.organization },
+			{ label: 'Rolle', value: context.role },
+			{ label: 'Zeitraum', value: context.period },
+			...('scale' in context && context.scale ? [{ label: 'Umfang', value: context.scale }] : []),
+		]
+	: [];
+
+// Viele Projekte nutzen ihren Screenshot sowohl als Titelbild wie auch als
+// erste Szene der Bildstrecke. Dann zeigt die Detailseite dasselbe Bild zweimal
+// kurz hintereinander — in dem Fall lassen wir das Titelbild weg. Sobald sich
+// die beiden Bilder unterscheiden, erscheint es wieder.
+const heroImageIsRepeated = entry.data.showcases?.some((scene) => scene.media === entry.data.img) ?? false;
+
+const links = [
+	side?.liveUrl ? { href: side.liveUrl, label: 'Live ansehen', icon: 'rocket-launch' as const } : null,
+	side?.repoUrl ? { href: side.repoUrl, label: 'Quellcode', icon: 'terminal-window' as const } : null,
+].filter(Boolean) as { href: string; label: string; icon: 'rocket-launch' | 'terminal-window' }[];
 ---
 
 <BaseLayout title={entry.data.title} description={entry.data.description}>
@@ -38,14 +62,49 @@ const { Content } = await render(entry);
 							<p class="description">{entry.data.description}</p>
 						</div>
 					</Hero>
+
+					{
+						facts.length > 0 && (
+							<dl class="facts">
+								{facts.map((fact) => (
+									<div>
+										<dt>{fact.label}</dt>
+										<dd>{fact.value}</dd>
+									</div>
+								))}
+							</dl>
+						)
+					}
 				</div>
 			</header>
 			<main class="wrapper">
 				<div class="stack gap-10 content">
-					{entry.data.img && <img src={entry.data.img} alt={entry.data.img_alt || ''} />}
+					{entry.data.img && !heroImageIsRepeated && (
+						<img src={entry.data.img} alt={entry.data.img_alt || ''} />
+					)}
+
+					{/* Wirkung in Zahlen — bewusst vor dem Fliesstext. */}
+					<Impact
+						metrics={entry.data.impact?.metrics}
+						comparisons={entry.data.impact?.comparisons}
+					/>
+
 					<div class="content">
 						<Content />
 					</div>
+
+					{
+						links.length > 0 && (
+							<p class="links">
+								{links.map((link) => (
+									<a href={link.href} rel="noopener noreferrer" target="_blank">
+										<Icon icon={link.icon} size="1.1em" />
+										{link.label}
+									</a>
+								))}
+							</p>
+						)
+					}
 				</div>
 			</main>
 
@@ -90,6 +149,50 @@ const { Content } = await render(entry);
 	.description {
 		font-size: var(--text-lg);
 		max-width: 54ch;
+	}
+
+	/* Kontextzeile unter dem Titel: Wo, in welcher Rolle, wann. */
+	.facts {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1.25rem 2.5rem;
+		margin: 1.75rem 0 0;
+		padding-top: 1.5rem;
+		border-top: 1px solid var(--gray-800);
+	}
+
+	.facts div {
+		display: flex;
+		flex-direction: column;
+		gap: 0.1rem;
+	}
+
+	.facts dt {
+		font-size: var(--text-sm);
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--gray-400);
+	}
+
+	.facts dd {
+		margin: 0;
+		font-weight: 500;
+		color: var(--gray-100);
+	}
+
+	.links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem 1.5rem;
+		margin: 0;
+	}
+
+	.links a {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		font-weight: 500;
+		color: var(--link-color);
 	}
 
 	.content {

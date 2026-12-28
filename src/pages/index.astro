@@ -13,56 +13,30 @@ import Showcase from '../components/Showcase.astro';
 import Skills from '../components/Skills.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-// Single source of truth
-import { personal, tagline, experience, meta } from '../data/cv';
+// Fakten über Janick
+import { personal, tagline, experience, availabilityNote } from '../data/cv';
+// Texte dieser Seite
+import { home, homeShowcase } from '../data/site';
 import { getSideProjects } from '../lib/projects';
 
 // Private Projekte — kommen aus dem `sideProject`-Block der work-Markdown-Dateien
 const sideProjects = await getSideProjects();
 
-// Content Collection — most recent 4 work projects
-const projects = (await getCollection('work'))
-	.sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf())
-	.slice(0, 4);
+// Berufliche Projekte zuerst: wer hier liest, sucht in der Regel Auftragsarbeit.
+const allProjects = (await getCollection('work')).sort(
+	(a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf(),
+);
+const projects = [
+	...allProjects.filter((p) => !p.data.sideProject),
+	...allProjects.filter((p) => p.data.sideProject),
+].slice(0, 4);
 
 // Top 5 stations (from cv.ts) for the "Stationen" section
 const stations = experience.slice(0, 5);
 
-// Showcase scenes — leave `media` empty to render the placeholder.
-// Once you have screenshots/GIFs/videos, drop them in /public/assets/showcases/
-// and fill in the `media` + `mediaType` fields.
-const showcaseScenes = [
-	{
-		title: 'Apps unterwegs',
-		description:
-			'Servicetechniker dokumentieren Einsätze direkt beim Kunden — mobil. Was früher abends im Büro getippt wurde, ist jetzt vor Ort fertig.',
-		media: '/assets/showcases/PZE.png', // z.B. '/assets/showcases/service-app.mp4'
-		mediaType: 'image' as const,
-		alt: 'Service-Techniker-App auf Smartphone',
-		dimensions: '750 × 1624 px (Mobile)',
-		format: 'WebM oder MP4 · Loop ohne Ton',
-	},
-	{
-		title: 'Workflows ohne Mailflut',
-		description:
-			'Anträge, Genehmigungen und Reminder laufen automatisiert via Power Automate. Statt verlorenen E-Mail-Threads gibt es einen klaren Status — für die Antragsteller, die Vorgesetzten und das HR-Team.',
-		media: '',
-		mediaType: 'image' as const,
-		alt: 'Power Automate Flow Designer',
-		dimensions: '1280 × 800 px',
-		format: 'PNG oder WebP',
-	},
-	{
-		title: 'Daten in Bewegung',
-		description:
-			'Dashboards in Power BI, die nicht nur Zahlen zeigen, sondern Entscheidungen vereinfachen. Live-Daten aus SAP, SharePoint und Dataverse, in einer Oberfläche zusammengeführt.',
-		media: '',
-		mediaType: 'image' as const,
-		alt: 'Power BI Dashboard',
-		dimensions: '1280 × 800 px',
-		format: 'PNG oder WebP',
-	},
-];
+// Nur Szenen mit hinterlegtem Bild zeigen — ein Platzhalter-Raster würde dem
+// Besucher vor allem mitteilen, dass hier etwas fehlt.
+const showcaseScenes = homeShowcase.filter((scene) => scene.media);
 ---
 
 <BaseLayout
@@ -78,14 +52,18 @@ const showcaseScenes = [
 					align="start"
 				>
 					<div class="roles">
-						<Pill><Icon icon="code" size="1.33em" /> Power Platform</Pill>
-						<Pill><Icon icon="strategy" size="1.33em" /> Operations</Pill>
-						<Pill><Icon icon="trophy" size="1.33em" /> Digitalisierung</Pill>
+						{home.pills.map((label) => (
+							<Pill><Icon icon="code" size="1.33em" /> {label}</Pill>
+						))}
 					</div>
-					<p class="status">
-						<span class="status-dot" aria-hidden="true"></span>
-						{meta.availabilityShort}
-					</p>
+					{
+						availabilityNote && (
+							<p class="status">
+								<span class="status-dot" aria-hidden="true" />
+								{availabilityNote}
+							</p>
+						)
+					}
 				</Hero>
 
 				<img
@@ -101,21 +79,22 @@ const showcaseScenes = [
 
 		<main class="wrapper stack gap-20 lg:gap-48">
 			{/* ─────────  SHOWCASE — sticky cross-fade with screenshots/videos  ───────── */}
-			<Showcase
-				title="Live aus der Praxis"
-				intro="Drei Beispiele aus dem Alltag — die echten Apps, Workflows und Dashboards folgen als Screenshots, GIFs und Videos."
-				scenes={showcaseScenes}
-				aspectRatio="9 / 16"
-			/>
+			{
+				showcaseScenes.length > 0 && (
+					<Showcase
+						title={home.showcase.title}
+						intro={home.showcase.intro}
+						scenes={showcaseScenes}
+						aspectRatio="9 / 16"
+					/>
+				)
+			}
 
 			{/* ─────────  AUSGEWÄHLTE PROJEKTE  ───────── */}
 			<section class="section with-background with-cta">
 				<header class="section-header stack gap-2 lg:gap-4">
-					<h3>Ausgewählte Projekte</h3>
-					<p>
-						Eine Auswahl meiner Digitalisierungsprojekte aus den letzten Jahren — von Mitarbeiter-Apps
-						über automatisierte Workflows bis zu Reporting-Lösungen.
-					</p>
+					<h3>{home.projects.heading}</h3>
+					<p>{home.projects.intro}</p>
 				</header>
 
 				<div class="gallery">
@@ -132,7 +111,7 @@ const showcaseScenes = [
 
 				<div class="cta">
 					<CallToAction href="/work/">
-						Alle Projekte
+						{home.projects.cta}
 						<Icon icon="arrow-right" size="1.2em" />
 					</CallToAction>
 				</div>
@@ -141,11 +120,8 @@ const showcaseScenes = [
 			{/* ─────────  EIGENE PROJEKTE  ───────── */}
 			<section class="section with-background bg-variant">
 				<header class="section-header stack gap-2 lg:gap-4">
-					<h3>Aus eigenem Antrieb</h3>
-					<p>
-						Was ich baue, wenn niemand ein Pflichtenheft schreibt: Anwendungen für den eigenen
-						Alltag — die tatsächlich täglich genutzt werden.
-					</p>
+					<h3>{home.sideProjects.heading}</h3>
+					<p>{home.sideProjects.intro}</p>
 				</header>
 
 				<div class="gallery">
@@ -165,7 +141,7 @@ const showcaseScenes = [
 											))}
 										</ul>
 										<span class="side-card-more">
-											Mehr dazu
+											{home.sideProjects.more}
 											<Icon icon="arrow-right" size="1em" />
 										</span>
 									</a>
@@ -179,11 +155,8 @@ const showcaseScenes = [
 			{/* ─────────  STATIONEN  ───────── */}
 			<section class="section with-background">
 				<header class="section-header stack gap-2 lg:gap-4">
-					<h3>Stationen</h3>
-					<p>
-						Mein Weg führte vom Konstrukteur über den strategischen Einkauf bis zur heutigen
-						Projektleitung in IT und Operations.
-					</p>
+					<h3>{home.stations.heading}</h3>
+					<p>{home.stations.intro}</p>
 				</header>
 
 				<div class="gallery">

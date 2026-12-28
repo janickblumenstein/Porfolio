@@ -5,6 +5,7 @@ import Icon from '../components/Icon.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { contact, documents, personal, type DocumentCategory } from '../data/cv';
 import { cvPdf } from '../lib/cvPdf';
+import { documentsPage as copy } from '../data/site';
 
 const order: DocumentCategory[] = ['Arbeitszeugnis', 'Diplom', 'Zertifikat'];
 const headings: Record<DocumentCategory, string> = {
@@ -23,26 +24,22 @@ const groups = order
 ---
 
 <BaseLayout
-	title="Unterlagen | Janick Blumenstein"
-	description="Arbeitszeugnisse, Diplome und Zertifikate von Janick Blumenstein — gebündelt an einem Ort."
+	title={copy.title}
+	description={copy.description}
 >
 	<div class="stack gap-20">
 		<main class="wrapper stack gap-8">
-			<Hero
-				title="Unterlagen"
-				tagline="Arbeitszeugnisse, Diplome und Zertifikate an einem Ort — damit sie nicht als Anhang in einem Mailverlauf verschwinden."
-				align="start"
-			/>
+			<Hero title={copy.heading} tagline={copy.tagline} align="start" />
 
 			{
 				cvPdf.exists && (
 					<section class="group">
-						<h2>Lebenslauf</h2>
+						<h2>{copy.cvHeading}</h2>
 						<ul class="docs">
 							<li class="doc">
 								<div class="doc-text">
 									<h3>Lebenslauf {personal.fullName}</h3>
-									<p>Vollständiger Werdegang inkl. Kompetenzen und eigener Projekte · PDF</p>
+									<p>{copy.cvSubline}</p>
 								</div>
 								<a class="download" href={cvPdf.href} download>
 									PDF herunterladen
@@ -58,11 +55,8 @@ const groups = order
 				groups.length === 0 ? (
 					<section class="empty">
 						<Icon icon="paper-plane-tilt" color="var(--accent-regular)" size="2.5rem" gradient />
-						<h2>Zeugnisse und Diplome auf Anfrage</h2>
-						<p>
-							Arbeitszeugnisse und Diplome gebe ich derzeit auf Anfrage weiter. Eine kurze
-							Nachricht genügt — ich schicke die Unterlagen als PDF zurück.
-						</p>
+						<h2>{copy.emptyHeading}</h2>
+						<p>{copy.emptyText}</p>
 						<a class="mail" href={`mailto:${contact.email}`}>
 							{contact.email}
 							<Icon icon="arrow-right" size="1.2em" />
