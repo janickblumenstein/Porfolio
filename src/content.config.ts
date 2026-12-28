@@ -14,6 +14,13 @@ export const collections = {
 			img: z.string(),
 			img_alt: z.string().optional(),
 
+			// Entwurf: `draft: true` nimmt das Projekt von der veröffentlichten
+			// Seite — aus der Übersicht, von der Startseite, aus dem Lebenslauf
+			// und als eigene Seite. Beim lokalen Arbeiten (`npm run dev`) bleibt
+			// es sichtbar, damit du daran weiterschreiben kannst. Die Datei bleibt
+			// liegen; `draft: false` schaltet alles wieder frei.
+			draft: z.boolean().default(false),
+
 			// NEU: pro Projekt eine Liste von Sticky-Showcase-Szenen.
 			// Optional — wenn weggelassen, erscheint keine Showcase-Sektion.
 			showcases: z

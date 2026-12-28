@@ -17,9 +17,11 @@ context:
   period: 2018–2023
 
 impact:
-  # metrics:
-  #   - value: "?"
-  #     label: analysiertes Beschaffungsvolumen
+  metrics:
+    - value: rund 50
+      label: Key-Supplier im strategischen Einkauf
+    - value: rund 100 Mio.
+      label: Einkaufsvolumen des Standorts, auf dem die Auswertungen aufsetzten
   comparisons:
     - label: Spend-Analysen
       before: Excel-Auswertungen von Hand

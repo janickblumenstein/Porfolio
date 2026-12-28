@@ -1,5 +1,5 @@
 ---
-import { type CollectionEntry, getCollection, render } from 'astro:content';
+import { type CollectionEntry, render } from 'astro:content';
 
 import ContactCTA from '../../components/ContactCTA.astro';
 import Hero from '../../components/Hero.astro';
@@ -8,13 +8,14 @@ import Icon from '../../components/Icon.astro';
 import Pill from '../../components/Pill.astro';
 import Showcase from '../../components/Showcase.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getWorkEntries } from '../../lib/projects';
 
 interface Props {
 	entry: CollectionEntry<'work'>;
 }
 
 export async function getStaticPaths() {
-	const work = await getCollection('work');
+	const work = await getWorkEntries();
 	return work.map((entry) => ({
 		params: { slug: entry.id },
 		props: { entry },

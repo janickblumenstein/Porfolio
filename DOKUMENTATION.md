@@ -129,7 +129,26 @@ der Übersicht. Lass `metrics` weg, solange du keine belastbare Zahl hast — ei
 erfundene Zahl fällt im Gespräch sofort auf. Die Vorher/Nachher-Tabelle wirkt
 auch ganz ohne Zahlen.
 
-### 4. Nur bei privaten Projekten: der `sideProject`-Block
+### 4. Ein Projekt ausblenden, ohne es zu löschen
+
+Manchmal soll ein Projekt vorübergehend weg — weil es nicht gut gelaufen ist,
+weil Zahlen fehlen, oder weil du noch daran schreibst. Dafür genügt eine Zeile
+im Frontmatter:
+
+```yaml
+draft: true
+```
+
+Damit verschwindet das Projekt aus der Übersicht, von der Startseite, aus dem
+Lebenslauf und es bekommt keine eigene Seite mehr. Die Datei bleibt liegen,
+nichts geht verloren. `draft: false` oder die Zeile löschen schaltet alles
+wieder frei.
+
+Beim lokalen Arbeiten (`npm run dev`) bleiben Entwürfe **sichtbar**, damit du
+daran weiterschreiben und das Ergebnis ansehen kannst. Nur im veröffentlichten
+Stand sind sie weg.
+
+### 5. Nur bei privaten Projekten: der `sideProject`-Block
 
 Damit ein Projekt **zusätzlich im Lebenslauf** und in der Startseiten-Sektion „Aus eigenem Antrieb" auftaucht, ergänzt du im Frontmatter:
 
@@ -154,7 +173,7 @@ sideProject:
 
 Danach `npm run cv:pdf` ausführen, damit das PDF den neuen Eintrag enthält (siehe unten).
 
-### 5. Optional: Screenshots auf der Detailseite
+### 6. Optional: Screenshots auf der Detailseite
 
 Für die grosse Scroll-Bildstrecke ergänzt du im Frontmatter:
 

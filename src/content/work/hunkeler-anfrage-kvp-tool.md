@@ -3,6 +3,11 @@ title: Digitales Anfrage- & KVP-Tool
 publishDate: 2024-08-20 00:00:00
 img: /assets/showcases/Ideenfabrik.png
 img_alt: SharePoint Dashboard mit KVP-Auswertungen
+
+# Vorübergehend ausgeblendet: Das Tool wurde in der Organisation nicht
+# angenommen, deshalb gibt es keine Nutzungszahlen. Die Datei bleibt liegen —
+# `draft: false` schaltet das Projekt jederzeit wieder frei.
+draft: true
 description: |
   SharePoint-basierte Lösung für strukturierte Anfragen und KVP-Vorschläge — mit automatischer Triage, Reminder-Logik und Reporting-Dashboards.
 tags:

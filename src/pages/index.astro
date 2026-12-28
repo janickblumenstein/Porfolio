@@ -1,6 +1,4 @@
 ---
-import { getCollection } from 'astro:content';
-
 // Components
 import CallToAction from '../components/CallToAction.astro';
 import ContactCTA from '../components/ContactCTA.astro';
@@ -17,13 +15,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { personal, tagline, experience, availabilityNote } from '../data/cv';
 // Texte dieser Seite
 import { home, homeShowcase } from '../data/site';
-import { getSideProjects } from '../lib/projects';
+import { getSideProjects, getWorkEntries } from '../lib/projects';
 
 // Private Projekte — kommen aus dem `sideProject`-Block der work-Markdown-Dateien
 const sideProjects = await getSideProjects();
 
 // Berufliche Projekte zuerst: wer hier liest, sucht in der Regel Auftragsarbeit.
-const allProjects = (await getCollection('work')).sort(
+const allProjects = (await getWorkEntries()).sort(
 	(a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf(),
 );
 const projects = [

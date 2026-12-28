@@ -14,13 +14,14 @@ context:
   organization: Müller Martini Wikon
   role: Konzeption & Umsetzung
   period: 2024
+  scale: rund 250 Mitarbeitende
 
 impact:
-  # metrics:
-  #   - value: "?"
-  #     label: Absenzmeldungen pro Monat
-  #   - value: "?"
-  #     label: Zeitersparnis im HR pro Woche
+  metrics:
+    - value: rund 20 %
+      label: einer Vollzeitstelle im HR rechnerisch eingespart
+    - value: mehrere hundert
+      label: Absenzmeldungen pro Monat
   comparisons:
     - label: Meldung
       before: Anruf oder E-Mail
@@ -34,6 +35,9 @@ impact:
     - label: Krankheitsstatistik
       before: Excel-Listen von Hand gepflegt
       after: in Echtzeit im Dashboard
+    - label: Rückfragen an die Administration
+      before: jede Auskunft lief über eine Person
+      after: Mitarbeitende sehen ihren Stand selbst
 ---
 
 ## Ausgangslage
