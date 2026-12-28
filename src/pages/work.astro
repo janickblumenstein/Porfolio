@@ -1,37 +1,70 @@
 ---
-import { getCollection } from 'astro:content';
 import ContactCTA from '../components/ContactCTA.astro';
 import Grid from '../components/Grid.astro';
 import Hero from '../components/Hero.astro';
 import PortfolioPreview from '../components/PortfolioPreview.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { getGroupedProjects } from '../lib/projects';
+import { work as copy } from '../data/site';
 
-const projects = (await getCollection('work')).sort(
-	(a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf(),
-);
+const { beruflich, privat } = await getGroupedProjects();
+
+const groups = [
+	{ heading: copy.professionalHeading, intro: copy.professionalIntro, entries: beruflich },
+	{ heading: copy.personalHeading, intro: copy.personalIntro, entries: privat },
+].filter((group) => group.entries.length > 0);
 ---
 
-<BaseLayout
-	title="My Work | Janick Blumenstein"
-	description="Learn about Janick Blumenstein's most recent projects"
->
+<BaseLayout title={copy.title} description={copy.description}>
 	<div class="stack gap-20">
-		<main class="wrapper stack gap-8">
-			<Hero
-				title="Meine Arbeit"
-				tagline="Unten findest du meine neuesten Projekte, um dir einen Eindruck von meiner bisherigen Erfahrung zu verschaffen."
-				align="start"
-			/>
-			<Grid variant="offset">
-				{
-					projects.map((project) => (
-						<li>
-							<PortfolioPreview project={project} />
-						</li>
-					))
-				}
-			</Grid>
+		<main class="wrapper stack gap-20">
+			<Hero title={copy.heading} tagline={copy.tagline} align="start" />
+
+			{
+				groups.map((group) => (
+					<section class="group stack gap-8">
+						<header class="group-header">
+							<h2>{group.heading}</h2>
+							<p>{group.intro}</p>
+						</header>
+						<Grid>
+							{group.entries.map((project) => (
+								<li>
+									<PortfolioPreview project={project} />
+								</li>
+							))}
+						</Grid>
+					</section>
+				))
+			}
 		</main>
 		<ContactCTA />
 	</div>
 </BaseLayout>
+
+<style>
+	.group-header {
+		display: flex;
+		flex-direction: column;
+		gap: 0.4rem;
+		padding-bottom: 0.75rem;
+		border-bottom: 1px solid var(--gray-800);
+	}
+
+	.group-header h2 {
+		font-size: var(--text-xl);
+		color: var(--gray-0);
+	}
+
+	.group-header p {
+		margin: 0;
+		max-width: 60ch;
+		color: var(--gray-300);
+	}
+
+	@media (min-width: 50em) {
+		.group-header h2 {
+			font-size: var(--text-2xl);
+		}
+	}
+</style>

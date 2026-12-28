@@ -1,29 +1,18 @@
 ---
+import { skillCards } from '../data/site';
 import Icon from './Icon.astro';
 ---
 
 <section class="box skills">
-	<div class="stack gap-2 lg:gap-4">
-		<Icon icon="terminal-window" color="var(--accent-regular)" size="2.5rem" gradient />
-		<h2>Power Platform</h2>
-		<p>
-			Power Apps, Power Automate, Power BI und SharePoint — vom kleinen Workflow bis zur unter­nehmens­weiten Lösung. PL-600 in Vorbereitung.
-		</p>
-	</div>
-	<div class="stack gap-2 lg:gap-4">
-		<Icon icon="strategy" color="var(--accent-regular)" size="2.5rem" gradient />
-		<h2>Operations &amp; Prozesse</h2>
-		<p>
-			Wirtschaftsingenieur FH mit Vertiefung Operations Management. Erfahrung in Lean, Supply Chain, Digital Business Process Engineering und strategischem Einkauf.
-		</p>
-	</div>
-	<div class="stack gap-2 lg:gap-4">
-		<Icon icon="code" color="var(--accent-regular)" size="2.5rem" gradient />
-		<h2>Eigen­entwicklung</h2>
-		<p>
-			Low-Code im Beruf, eigener Code in der Freizeit: Web- und Android-Apps mit Next.js, TypeScript und Firebase — von der Datenmodellierung bis zum Deployment.
-		</p>
-	</div>
+	{
+		skillCards.map((card) => (
+			<div class="stack gap-2 lg:gap-4">
+				<Icon icon={card.icon} color="var(--accent-regular)" size="2.5rem" gradient />
+				<h2>{card.title}</h2>
+				<p>{card.text}</p>
+			</div>
+		))
+	}
 </section>
 
 <style>

@@ -7,14 +7,15 @@ Wenn du hier etwas änderst, aktualisiert sich alles Übrige von selbst.
 
 ## Die goldene Regel: wo steht was?
 
-Es gibt nur **zwei** Orte, an denen Inhalte gepflegt werden:
+Es gibt nur **drei** Orte, an denen Inhalte gepflegt werden:
 
 | Ort | Was dort steht |
 |---|---|
 | `src/data/cv.ts` | Alles über **dich**: Name, Kontakt, Werdegang, Ausbildung, Kompetenzen, Sprachen, Dokumente |
 | `src/content/work/*.md` | Alles über **Projekte**: eine Datei pro Projekt |
+| `src/data/site.ts` | Die **Texte der Seiten**: Überschriften, Einleitungen, Button-Beschriftungen |
 
-Alles andere — Startseite, beide Lebenslauf-Fassungen, Navigation, Fussbereich, Projektübersicht — liest aus diesen beiden Orten. **Fass die Seiten unter `src/pages/` nicht an, um Inhalte zu ändern.**
+Alles andere — Startseite, beide Lebenslauf-Fassungen, Navigation, Fussbereich, Projektübersicht — liest aus diesen drei Orten. **Fass die Seiten unter `src/pages/` und die Komponenten unter `src/components/` nicht an, um Inhalte zu ändern.** Dort steht nur noch Layout.
 
 ### Wo eine Angabe landet, wenn du sie änderst
 
@@ -29,7 +30,36 @@ Alles andere — Startseite, beide Lebenslauf-Fassungen, Navigation, Fussbereich
 | `experience` | CV-Fassungen **und** Sektion „Stationen" auf der Startseite (oberste 5) |
 | `education`, `skills`, `languages`, `meta` | beide CV-Fassungen |
 | `documents` | Unterlagen-Seite (`/dokumente/`) |
+| `meta.availableFrom` | grüner Hinweis auf der Startseite (siehe unten) |
 | Ein Projekt-Markdown | Projektübersicht, Detailseite, und — bei `sideProject` — Startseite und beide CV-Fassungen |
+| `site.ts` → `home` | Überschriften und Einleitungen der Startseite |
+| `site.ts` → `skillCards` | die drei Karten unter dem Portrait |
+| `site.ts` → `work` | Titel und Gruppentexte der Projektübersicht |
+| `site.ts` → `homeShowcase` | Bildstrecke „Live aus der Praxis" auf der Startseite |
+
+### Der Verfügbarkeits-Hinweis
+
+In `cv.ts` steht nur ein Datum:
+
+```ts
+availableFrom: '',   // JJJJ-MM-TT, oder leer für keinen Hinweis
+```
+
+Daraus wird der Text selbst gebaut — damit auf der Seite nie ein Termin steht,
+der längst vorbei ist:
+
+* Feld ist **leer** (`''`) → gar kein Hinweis ← **aktuell eingestellt**
+* Datum liegt **in der Zukunft** → „100% ab 01.06.2027"
+* Datum liegt **in der Vergangenheit** → „100% — ab sofort verfügbar"
+
+Der Hinweis ist derzeit bewusst aus: Ein grüner „verfügbar"-Punkt auf einer
+öffentlichen Seite liest auch dein jetziger Arbeitgeber. Sobald du wieder offen
+für Gespräche bist, trägst du hier ein Datum ein — der Hinweis erscheint dann
+von selbst, ohne dass du sonst etwas anfassen musst.
+
+**Achte dabei auf `noticePeriod`:** Steht dort „3 Monate", passt „ab sofort
+verfügbar" nicht dazu. Setz in dem Fall ein Datum, das deine Kündigungsfrist
+berücksichtigt.
 
 ---
 
@@ -67,7 +97,58 @@ Fliesstext in Markdown. Überschriften mit `##`.
 
 Das war's. Das Projekt erscheint auf `/work/` und bekommt eine eigene Seite.
 
-### 3. Nur bei privaten Projekten: der `sideProject`-Block
+### 3. Einordnung und Wirkung — die zwei Blöcke, die am meisten bringen
+
+Beide sind optional, aber sie sind das, was eine Personalverantwortliche zuerst
+liest. **Wenn du nur zwei Dinge pflegst, dann diese.**
+
+```yaml
+# Wo ist das entstanden? Erscheint auf der Projektkarte und über dem Fliesstext.
+# Bei privaten Projekten weglassen — das kommt aus `sideProject`.
+context:
+  organization: Müller Martini Wikon
+  role: Projektleitung & Umsetzung
+  period: 2024                       # Jahreszahl ohne Anführungszeichen geht
+  scale: rund 250 Mitarbeitende      # optional
+
+# Wirkung. Steht als hervorgehobener Block zuoberst auf der Detailseite.
+impact:
+  metrics:                           # die grossen Zahlen — optional
+    - value: −80 %
+      label: weniger Rückfragen bei HR
+    - value: rund 250
+      label: Mitarbeitende nutzen die App täglich
+  comparisons:                       # Vorher/Nachher-Tabelle — optional
+    - label: Ferienantrag
+      before: mehrere Tage Durchlaufzeit
+      after: wenige Minuten
+```
+
+Die **erste** Kennzahl aus `metrics` erscheint zusätzlich auf der Projektkarte in
+der Übersicht. Lass `metrics` weg, solange du keine belastbare Zahl hast — eine
+erfundene Zahl fällt im Gespräch sofort auf. Die Vorher/Nachher-Tabelle wirkt
+auch ganz ohne Zahlen.
+
+### 4. Ein Projekt ausblenden, ohne es zu löschen
+
+Manchmal soll ein Projekt vorübergehend weg — weil es nicht gut gelaufen ist,
+weil Zahlen fehlen, oder weil du noch daran schreibst. Dafür genügt eine Zeile
+im Frontmatter:
+
+```yaml
+draft: true
+```
+
+Damit verschwindet das Projekt aus der Übersicht, von der Startseite, aus dem
+Lebenslauf und es bekommt keine eigene Seite mehr. Die Datei bleibt liegen,
+nichts geht verloren. `draft: false` oder die Zeile löschen schaltet alles
+wieder frei.
+
+Beim lokalen Arbeiten (`npm run dev`) bleiben Entwürfe **sichtbar**, damit du
+daran weiterschreiben und das Ergebnis ansehen kannst. Nur im veröffentlichten
+Stand sind sie weg.
+
+### 5. Nur bei privaten Projekten: der `sideProject`-Block
 
 Damit ein Projekt **zusätzlich im Lebenslauf** und in der Startseiten-Sektion „Aus eigenem Antrieb" auftaucht, ergänzt du im Frontmatter:
 
@@ -92,7 +173,7 @@ sideProject:
 
 Danach `npm run cv:pdf` ausführen, damit das PDF den neuen Eintrag enthält (siehe unten).
 
-### 4. Optional: Screenshots auf der Detailseite
+### 6. Optional: Screenshots auf der Detailseite
 
 Für die grosse Scroll-Bildstrecke ergänzt du im Frontmatter:
 
@@ -247,7 +328,7 @@ Ganz ohne Wiederholung geht es nicht. Diese drei Stellen musst du bei einem Roll
 
 Das sind Fliesstexte, keine Daten: Sie in Einzelteile zu zerlegen, um sie automatisch zusammenzusetzen, würde holprige Sätze erzeugen. Deshalb bleiben sie bewusst von Hand geschrieben.
 
-Ebenfalls von Hand: die **Showcase-Sektion auf der Startseite** (`src/pages/index.astro`, Variable `showcaseScenes`). Sie zeigt drei Szenen aus dem Berufsalltag und ist nicht an ein einzelnes Projekt gebunden — zwei der drei Bildplätze sind noch leer.
+Die **Bildstrecke auf der Startseite** steht in `site.ts` unter `homeShowcase`. Sie ist nicht an ein einzelnes Projekt gebunden, deshalb hat sie eine eigene Liste. Szenen **ohne `media` werden nicht angezeigt** — du kannst also Texte im Voraus schreiben; sobald der Screenshot da und eingetragen ist, erscheint die Szene. Gibt es keine einzige Szene mit Bild, blendet sich die ganze Sektion aus.
 
 ---
 
@@ -256,16 +337,18 @@ Ebenfalls von Hand: die **Showcase-Sektion auf der Startseite** (`src/pages/inde
 ```
 src/
   data/cv.ts              ← alles über dich
+  data/site.ts            ← die Texte der Seiten
   content/work/*.md       ← ein Projekt pro Datei
   content.config.ts       ← erlaubte Felder im Projekt-Frontmatter
   lib/
-    projects.ts           ← liest private Projekte aus den Markdown-Dateien
+    projects.ts           ← liest Projekte aus den Markdown-Dateien und gruppiert sie
     cvPdf.ts              ← prüft beim Build, ob die PDFs existieren
   pages/                  ← Seiten; enthalten Layout, keine Inhalte
     cv.astro              ← gestalteter Lebenslauf
     cv/ats.astro          ← Fassung für Bewerbungssysteme
     dokumente.astro       ← Unterlagen
   components/             ← wiederverwendete Bausteine
+    Impact.astro          ← stellt den `impact`-Block eines Projekts dar
 
 public/
   assets/projects/        ← Titelbilder der Projekte

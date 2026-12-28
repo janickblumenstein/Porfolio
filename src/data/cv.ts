@@ -326,14 +326,44 @@ export interface DocumentEntry {
 
 export const documents: DocumentEntry[] = [];
 
-/** Steuert, ob /dokumente überhaupt verlinkt wird. */
-export const hasPublicDocuments = documents.some((doc) => doc.file);
-
 export const meta = {
 	drivingLicense: 'Kat. B, C1E',
 	availability: '100%',
-	availabilityShort: '100% ab 01.09.2026',
+	/**
+	 * Frühestes Eintrittsdatum als ISO-Datum (JJJJ-MM-TT).
+	 * Leer = kein Verfügbarkeitshinweis auf der Startseite — aktuell gewollt.
+	 * Sobald du wieder offen für Gespräche bist, hier ein Datum eintragen,
+	 * z.B. '2027-06-01'. Der grüne Hinweis erscheint dann von selbst.
+	 */
+	availableFrom: '',
 	noticePeriod: '3 Monate',
 	references: 'auf Wunsch',
 	interests: 'Technik & Heimwerken, Sport, ehrenamtliche Mitarbeit',
 } as const;
+
+/**
+ * Der grüne Hinweis neben dem Portrait auf der Startseite.
+ *
+ * Bewusst berechnet statt fest geschrieben: Ein Datum, das beim Schreiben in
+ * der Zukunft lag, steht sonst irgendwann als "ab 01.09.2026" auf der Seite,
+ * obwohl der Termin längst vorbei ist — das fällt Lesenden sofort auf. Liegt
+ * das Datum in der Vergangenheit, wird daraus automatisch "ab sofort".
+ * Soll gar kein Hinweis erscheinen, `availableFrom` auf '' setzen.
+ */
+export const availabilityNote: string | undefined = (() => {
+	if (!meta.availableFrom) return undefined;
+
+	const from = new Date(`${meta.availableFrom}T00:00:00`);
+	if (Number.isNaN(from.valueOf())) return undefined;
+
+	const today = new Date();
+	today.setHours(0, 0, 0, 0);
+
+	if (from <= today) return `${meta.availability} — ab sofort verfügbar`;
+
+	return `${meta.availability} ab ${from.toLocaleDateString('de-CH', {
+		day: '2-digit',
+		month: '2-digit',
+		year: 'numeric',
+	})}`;
+})();

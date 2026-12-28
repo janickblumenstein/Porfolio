@@ -11,6 +11,34 @@ tags:
   - SharePoint
   - Mobile First
 
+context:
+  organization: Müller Martini Wikon
+  role: Projektleitung & Umsetzung
+  period: 2024
+  scale: rund 250 Mitarbeitende
+
+# ─────────────────────────────────────────────────────────────────
+#  Wirkung — erscheint als hervorgehobener Block zuoberst.
+#  `metrics` sind die grossen Zahlen. Trag sie ein, sobald du sie
+#  belegen kannst; ohne Zahlen wird nur die Tabelle angezeigt.
+# ─────────────────────────────────────────────────────────────────
+impact:
+  metrics:
+    - value: 250
+      label: Mitarbeitende nutzen die Apps
+    - value: rund 10
+      label: Servicetechniker dokumentieren Einsätze direkt beim Kunden
+  comparisons:
+    - label: Ferienantrag
+      before: mehrere Tage Durchlaufzeit
+      after: wenige Minuten
+    - label: Stempelfehler-Korrekturen
+      before: manuell über HR
+      after: Self-Service in der App
+    - label: Service-Bericht
+      before: abends im Büro erfasst
+      after: direkt beim Kunden abgeschlossen
+
 # ─────────────────────────────────────────────────────────────────
 #  Sticky-Cross-Fade Showcase für dieses Projekt
 #  Scrollt der Besucher durch die Texte, faden die Bilder rechts.
@@ -37,7 +65,8 @@ showcases:
     # mediaType: video
     # mediaFallback: /assets/showcases/pze-stempeln.mp4
     # mediaFallbackType: video
-    media: /assets/stock-1.jpg
+    # media: /assets/showcases/pze-stempeln.webm
+    # mediaType: video
     alt: Animation des Stempel-Vorgangs
     dimensions: 750 × 1624 px
     format: WebM oder MP4 · 5 Sekunden Loop
@@ -46,7 +75,7 @@ showcases:
     description: |
       Alle Abwesenheiten des Teams auf einen Blick. Ferien, Feiertage,
       Krankheit — eine einheitliche Sicht für Mitarbeitende und Vorgesetzte.
-    media: /assets/stock-2.jpg
+    # media: /assets/showcases/pze-kalender.png
     alt: Kalenderübersicht mit Team-Absenzen
     dimensions: 750 × 1624 px
     format: PNG oder WebP
@@ -64,17 +93,8 @@ Eine Suite von Apps, gebaut mit Microsoft Power Apps und Power Automate, die fol
 - **Zeiterfassung (PZE)** — schnelle mobile Erfassung mit Plausibilitätsprüfungen
 - **Service-Reporting** — Einsatzdokumentation direkt beim Kunden, mit Foto-Upload und Unterschrift
 
-## Wirkung
+## Rolle
 
-
-### Ferienantrag
-- **Vorher:** mehrere Tage  
-- **Nachher:** wenige Minuten  
-
-### Stempelfehler-Korrekturen
-- **Vorher:** manuell via HR  
-- **Nachher:** Self-Service  
-
-### Service-Bericht-Erstellung
-- **Vorher:** abends im Büro  
-- **Nachher:** direkt beim Kunden  
+Projektleitung von der Anforderungsaufnahme mit HR, Produktion und Service über
+die Umsetzung in der Power Platform bis zum Rollout und der Schulung der
+Mitarbeitenden.

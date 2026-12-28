@@ -11,7 +11,21 @@
 //  Siehe DOKUMENTATION.md.
 // =============================================================================
 
-import { getCollection } from 'astro:content';
+import { type CollectionEntry, getCollection } from 'astro:content';
+
+type WorkEntry = CollectionEntry<'work'>;
+
+/**
+ * Alle Projekte — ohne Entwürfe, ausser beim lokalen Arbeiten.
+ *
+ * Jede Stelle, die Projekte anzeigt, geht über diese Funktion. Damit wirkt
+ * `draft: true` überall gleichzeitig und es kann nicht passieren, dass ein
+ * Entwurf an einer Stelle durchrutscht.
+ */
+export async function getWorkEntries(): Promise<WorkEntry[]> {
+	const entries = await getCollection('work');
+	return import.meta.env.DEV ? entries : entries.filter((entry) => !entry.data.draft);
+}
 
 export interface SideProject {
 	/** Kurzname für CV und Karten. */
@@ -29,8 +43,37 @@ export interface SideProject {
 	repoUrl?: string;
 }
 
+/**
+ * Beruflich oder privat? Wird nicht gepflegt, sondern abgeleitet: Wer einen
+ * `sideProject`-Block hat, ist ein Eigenprojekt — alles andere Auftragsarbeit.
+ */
+export function getProjectKind(entry: WorkEntry): 'beruflich' | 'privat' {
+	return entry.data.sideProject ? 'privat' : 'beruflich';
+}
+
+export interface GroupedProjects {
+	beruflich: WorkEntry[];
+	privat: WorkEntry[];
+}
+
+/**
+ * Alle Projekte, nach Kontext gruppiert und innerhalb der Gruppe chronologisch
+ * absteigend. Berufliche Projekte stehen bewusst zuerst: Wer die Seite im
+ * Bewerbungskontext liest, sucht zuerst Auftragsarbeit.
+ */
+export async function getGroupedProjects(): Promise<GroupedProjects> {
+	const entries = await getWorkEntries();
+	const byDate = (a: WorkEntry, b: WorkEntry) =>
+		b.data.publishDate.valueOf() - a.data.publishDate.valueOf();
+
+	return {
+		beruflich: entries.filter((e) => getProjectKind(e) === 'beruflich').sort(byDate),
+		privat: entries.filter((e) => getProjectKind(e) === 'privat').sort(byDate),
+	};
+}
+
 export async function getSideProjects(): Promise<SideProject[]> {
-	const entries = await getCollection('work');
+	const entries = await getWorkEntries();
 
 	return entries
 		.filter((entry) => entry.data.sideProject)
