@@ -18,6 +18,15 @@
 // -----------------------------------------------------------------------------
 
 export const home = {
+	/**
+	 * Der eine Satz unter deinem Namen. Bewusst getrennt von `tagline` in
+	 * cv.ts: Der dortige Text ist laenger, weil er als Beschreibung fuer
+	 * Google und beim Teilen in Chats dient. Hier zaehlt Kuerze — wer auf
+	 * dem Telefon landet, liest hoechstens zwei Zeilen.
+	 */
+	intro:
+		'Wirtschaftsingenieur FH, heute IT Operations Project Manager. Ich digitalisiere Prozesse in der Industrie — mit Power Platform, und mit eigenem Code, wo es sich lohnt.',
+
 	/** Schlagworte neben dem Portrait. */
 	pills: ['Power Platform', 'Operations', 'Eigenentwicklung'],
 
@@ -28,22 +37,19 @@ export const home = {
 
 	projects: {
 		heading: 'Ausgewählte Projekte',
-		intro:
-			'Digitalisierungsprojekte aus den letzten Jahren — von Mitarbeiter-Apps über automatisierte Workflows bis zu Reporting-Lösungen.',
+		intro: 'Im Auftrag umgesetzt — und was sie messbar gebracht haben.',
 		cta: 'Alle Projekte',
 	},
 
 	sideProjects: {
 		heading: 'Aus eigenem Antrieb',
-		intro:
-			'Was ich baue, wenn niemand ein Pflichtenheft schreibt: Anwendungen für den eigenen Alltag — die tatsächlich täglich genutzt werden.',
+		intro: 'Gebaut ohne Auftrag. Im Einsatz seit dem ersten Tag.',
 		more: 'Mehr dazu',
 	},
 
 	stations: {
 		heading: 'Stationen',
-		intro:
-			'Mein Weg führte vom Konstrukteur über den strategischen Einkauf bis zur heutigen Projektleitung in IT und Operations.',
+		intro: 'Vom Konstrukteur über den strategischen Einkauf zur Projektleitung.',
 	},
 };
 
@@ -107,17 +113,17 @@ export const skillCards: SkillCard[] = [
 	{
 		icon: 'terminal-window',
 		title: 'Power Platform',
-		text: 'Power Apps, Power Automate, Power BI und SharePoint — vom kleinen Workflow bis zur unternehmensweiten Lösung. PL-600 in Vorbereitung.',
+		text: 'Power Apps, Automate, BI und SharePoint — vom kleinen Workflow bis zur unternehmensweiten Lösung. PL-600 in Vorbereitung.',
 	},
 	{
 		icon: 'strategy',
 		title: 'Operations & Prozesse',
-		text: 'Wirtschaftsingenieur FH mit Vertiefung Operations Management. Erfahrung in Lean, Supply Chain, Digital Business Process Engineering und strategischem Einkauf.',
+		text: 'Lean, Supply Chain und strategischer Einkauf — aus zehn Jahren Praxis, nicht aus dem Lehrbuch.',
 	},
 	{
 		icon: 'code',
 		title: 'Eigenentwicklung',
-		text: 'Low-Code im Beruf, eigener Code in der Freizeit: Web- und Android-Apps mit Next.js, TypeScript und Firebase — von der Datenmodellierung bis zum Deployment.',
+		text: 'Low-Code im Beruf, eigener Code daneben: Web- und Android-Apps mit Next.js, TypeScript und Firebase.',
 	},
 ];
 
