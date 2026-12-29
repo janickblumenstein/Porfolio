@@ -69,6 +69,34 @@ Die Seite hängt an Vercel und baut aus `master`. **Jede Änderung, die auf
 `master` landet, ist ein bis zwei Minuten später live** — egal, woher sie kommt.
 Du brauchst also weder Laptop noch Entwicklungsumgebung.
 
+### Der bequeme Weg: das Formular
+
+Für ein **neues Projekt** gibt es ein Formular mit beschrifteten Feldern, das
+auch in der GitHub-App auf dem Telefon funktioniert:
+
+👉 [**Neues Projekt erfassen**](https://github.com/janickblumenstein/Porfolio/issues/new?template=neues-projekt.yml)
+
+Ausfüllen, absenden — den Rest macht eine Automatik:
+
+1. Sie baut aus deinen Angaben die Projektdatei
+2. Sie prüft, ob die Website damit noch baut
+3. Nur wenn ja, speichert sie die Datei und antwortet dir mit dem Link dazu
+
+**Geht etwas schief, wird nichts gespeichert.** Du bekommst stattdessen eine
+Rückmeldung im Formular, und die Website bleibt unverändert online.
+
+Standardmässig entsteht ein **Entwurf** — das Projekt ist also noch nicht
+öffentlich. So kannst du es in Ruhe ansehen und mit einer Zeile freischalten
+(`draft: true` → `draft: false`). Im Formular kannst du auch „Ja — direkt auf
+die Seite" wählen.
+
+Pflicht ist nur der Titel. Alles andere lässt sich später ergänzen.
+
+> Das Formular legt Projekte **neu** an. Zum Ändern von Bestehendem nimmst du
+> den Weg darunter.
+
+### Der direkte Weg: Dateien bearbeiten
+
 **So geht's auf dem Telefon:**
 
 1. Datei auf github.com öffnen (Links unten)
@@ -84,10 +112,6 @@ Du brauchst also weder Laptop noch Entwicklungsumgebung.
 | Deine Daten, Kompetenzen, Verfügbarkeit | [`src/data/cv.ts`](https://github.com/janickblumenstein/Porfolio/edit/master/src/data/cv.ts) |
 | Texte der Seiten | [`src/data/site.ts`](https://github.com/janickblumenstein/Porfolio/edit/master/src/data/site.ts) |
 | Projekte (Ordner) | [`src/content/work/`](https://github.com/janickblumenstein/Porfolio/tree/master/src/content/work) |
-
-**Ein neues Projekt anlegen** geht genauso: im Ordner `src/content/work/` oben
-rechts auf „Add file" → „Create new file", Dateinamen vergeben (z. B.
-`mein-projekt.md`), Inhalt eintippen, committen.
 
 **Wenn etwas schiefgeht:** Ein Tippfehler im YAML lässt den Build scheitern.
 Das ist ungefährlich — Vercel lässt dann die bisherige Fassung online stehen und

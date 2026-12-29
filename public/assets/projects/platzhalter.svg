@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Neutrales Platzhalter-Titelbild">
+	<defs>
+		<linearGradient id="ph-bg" x1="0" y1="0" x2="1" y2="1">
+			<stop offset="0%" stop-color="#1b1f2e" />
+			<stop offset="55%" stop-color="#3a3f57" />
+			<stop offset="100%" stop-color="#6b7190" />
+		</linearGradient>
+	</defs>
+	<rect width="1200" height="800" fill="url(#ph-bg)" />
+	<g stroke="#ffffff" stroke-opacity="0.22" stroke-width="3" fill="none">
+		<rect x="430" y="280" width="340" height="240" rx="24" />
+		<path d="M430 448 l96 -84 l78 66 l64 -52 l102 86" />
+	</g>
+	<circle cx="536" cy="352" r="26" fill="#ffffff" fill-opacity="0.26" />
+</svg>
