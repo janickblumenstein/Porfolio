@@ -63,6 +63,46 @@ berücksichtigt.
 
 ---
 
+## Vom Handy aus pflegen — ohne PC
+
+Die Seite hängt an Vercel und baut aus `master`. **Jede Änderung, die auf
+`master` landet, ist ein bis zwei Minuten später live** — egal, woher sie kommt.
+Du brauchst also weder Laptop noch Entwicklungsumgebung.
+
+**So geht's auf dem Telefon:**
+
+1. Datei auf github.com öffnen (Links unten)
+2. Auf den Stift tippen
+3. Ändern
+4. Unten „Commit changes" — Ziel `master` stehen lassen
+5. Fertig. Vercel baut von selbst.
+
+**Direktlinks zum Bearbeiten** (Lesezeichen setzen lohnt sich):
+
+| Was | Link |
+|---|---|
+| Deine Daten, Kompetenzen, Verfügbarkeit | [`src/data/cv.ts`](https://github.com/janickblumenstein/Porfolio/edit/master/src/data/cv.ts) |
+| Texte der Seiten | [`src/data/site.ts`](https://github.com/janickblumenstein/Porfolio/edit/master/src/data/site.ts) |
+| Projekte (Ordner) | [`src/content/work/`](https://github.com/janickblumenstein/Porfolio/tree/master/src/content/work) |
+
+**Ein neues Projekt anlegen** geht genauso: im Ordner `src/content/work/` oben
+rechts auf „Add file" → „Create new file", Dateinamen vergeben (z. B.
+`mein-projekt.md`), Inhalt eintippen, committen.
+
+**Wenn etwas schiefgeht:** Ein Tippfehler im YAML lässt den Build scheitern.
+Das ist ungefährlich — Vercel lässt dann die bisherige Fassung online stehen und
+schickt dir eine Mail. Die Seite geht nie kaputt, sie bleibt einfach auf dem
+letzten funktionierenden Stand, bis du den Fehler korrigierst.
+
+**Zwei Dinge, die beim Tippen auf dem Handy oft schiefgehen:**
+
+* Einrückung in YAML sind **Leerzeichen**, keine Tabulatoren — und die Anzahl
+  muss stimmen. Am einfachsten: ein bestehendes Projekt als Vorlage nehmen.
+* Doppelpunkt plus Leerzeichen trennt Feld und Wert. Steht im Wert selbst ein
+  Doppelpunkt, gehört der Wert in Anführungszeichen.
+
+---
+
 ## Neues Projekt hinzufügen
 
 **Eine einzige Datei anlegen. Sonst nichts.** Du musst das Projekt nirgendwo registrieren, verlinken oder in eine Liste eintragen.
