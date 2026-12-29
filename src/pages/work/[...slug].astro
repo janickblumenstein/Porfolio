@@ -136,14 +136,19 @@ const links = [
 	.details {
 		display: flex;
 		flex-direction: column;
-		padding: 0.5rem;
-		gap: 1.5rem;
+		padding: 0.5rem 0;
+		gap: 1.25rem;
 		justify-content: space-between;
-		align-items: center;
+		/* Links ausgerichtet wie der Fliesstext darunter — zentrierte Blöcke über
+		   linksbündigem Text lassen die Seite unruhig wirken. */
+		align-items: flex-start;
 	}
 
 	.tags {
 		display: flex;
+		/* Ohne Umbruch stehen vier Schlagworte in einer 590px breiten Reihe und
+		   ragen auf dem Telefon links und rechts aus dem Bild. */
+		flex-wrap: wrap;
 		gap: 0.5rem;
 	}
 
@@ -210,7 +215,18 @@ const links = [
 	.content :global(h3),
 	.content :global(h4),
 	.content :global(h5) {
-		margin: 1.5rem 0;
+		margin: 2rem 0 0.75rem;
+	}
+
+	/* Zwischentitel im Fliesstext sind in der globalen Skala auf
+	   Seitentitel-Grösse ausgelegt. Auf dem Telefon füllt "Ausgangslage" damit
+	   zwei Zeilen und drängt den eigentlichen Inhalt nach unten. */
+	.content :global(h2) {
+		font-size: var(--text-xl);
+	}
+
+	.content :global(h3) {
+		font-size: var(--text-lg);
 	}
 
 	.content :global(img) {
@@ -252,7 +268,16 @@ const links = [
 
 		.details {
 			flex-direction: row;
+			align-items: center;
 			gap: 2.5rem;
+		}
+
+		.content :global(h2) {
+			font-size: var(--text-2xl);
+		}
+
+		.content :global(h3) {
+			font-size: var(--text-xl);
 		}
 
 		.content :global(blockquote) {
