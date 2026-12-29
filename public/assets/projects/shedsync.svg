@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Regalraster mit Kisten und einem QR-Etikett">
 	<defs>
 		<linearGradient id="shed-bg" x1="0" y1="0" x2="1" y2="1">
-			<stop offset="0%" stop-color="#2a0d4f" />
-			<stop offset="55%" stop-color="#6d13a0" />
-			<stop offset="100%" stop-color="#b455ec" />
+			<stop offset="0%" stop-color="#3b1d05" />
+			<stop offset="55%" stop-color="#b45309" />
+			<stop offset="100%" stop-color="#f0a868" />
 		</linearGradient>
 		<linearGradient id="shed-box" x1="0" y1="0" x2="0" y2="1">
 			<stop offset="0%" stop-color="#ffffff" stop-opacity="0.26" />
@@ -47,7 +47,7 @@
 		<!-- QR-Etikett als Signatur des Projekts -->
 		<g transform="translate(800 460)">
 			<rect x="-14" y="-14" width="188" height="188" rx="20" fill="#ffffff" fill-opacity="0.96" />
-			<g fill="#2a0d4f">
+			<g fill="#3b1d05">
 				<rect x="6" y="6" width="46" height="46" rx="6" />
 				<rect x="18" y="18" width="22" height="22" rx="3" fill="#ffffff" />
 				<rect x="108" y="6" width="46" height="46" rx="6" />
