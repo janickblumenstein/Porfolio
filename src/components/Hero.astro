@@ -28,6 +28,18 @@ const { align = 'center', tagline, title } = Astro.props;
 		margin-inline: auto;
 	}
 
+	/* Gilt auf jeder Breite, nicht erst ab Tablet: Eine zentrierte Überschrift
+	   über linksbündigem Fliesstext wirkt auf dem Telefon unruhig, und lange
+	   deutsche Wörter lesen sich zentriert schlechter. */
+	.start {
+		text-align: start;
+	}
+
+	.start .title,
+	.start .tagline {
+		margin-inline: unset;
+	}
+
 	.title {
 		font-size: var(--text-3xl);
 		color: var(--gray-0);
@@ -36,15 +48,6 @@ const { align = 'center', tagline, title } = Astro.props;
 	@media (min-width: 50em) {
 		.hero {
 			font-size: var(--text-xl);
-		}
-
-		.start {
-			text-align: start;
-		}
-
-		.start .title,
-		.start .tagline {
-			margin-inline: unset;
 		}
 
 		.title {

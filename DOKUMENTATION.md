@@ -63,6 +63,70 @@ berücksichtigt.
 
 ---
 
+## Vom Handy aus pflegen — ohne PC
+
+Die Seite hängt an Vercel und baut aus `master`. **Jede Änderung, die auf
+`master` landet, ist ein bis zwei Minuten später live** — egal, woher sie kommt.
+Du brauchst also weder Laptop noch Entwicklungsumgebung.
+
+### Der bequeme Weg: das Formular
+
+Für ein **neues Projekt** gibt es ein Formular mit beschrifteten Feldern, das
+auch in der GitHub-App auf dem Telefon funktioniert:
+
+👉 [**Neues Projekt erfassen**](https://github.com/janickblumenstein/Porfolio/issues/new?template=neues-projekt.yml)
+
+Ausfüllen, absenden — den Rest macht eine Automatik:
+
+1. Sie baut aus deinen Angaben die Projektdatei
+2. Sie prüft, ob die Website damit noch baut
+3. Nur wenn ja, speichert sie die Datei und antwortet dir mit dem Link dazu
+
+**Geht etwas schief, wird nichts gespeichert.** Du bekommst stattdessen eine
+Rückmeldung im Formular, und die Website bleibt unverändert online.
+
+Standardmässig entsteht ein **Entwurf** — das Projekt ist also noch nicht
+öffentlich. So kannst du es in Ruhe ansehen und mit einer Zeile freischalten
+(`draft: true` → `draft: false`). Im Formular kannst du auch „Ja — direkt auf
+die Seite" wählen.
+
+Pflicht ist nur der Titel. Alles andere lässt sich später ergänzen.
+
+> Das Formular legt Projekte **neu** an. Zum Ändern von Bestehendem nimmst du
+> den Weg darunter.
+
+### Der direkte Weg: Dateien bearbeiten
+
+**So geht's auf dem Telefon:**
+
+1. Datei auf github.com öffnen (Links unten)
+2. Auf den Stift tippen
+3. Ändern
+4. Unten „Commit changes" — Ziel `master` stehen lassen
+5. Fertig. Vercel baut von selbst.
+
+**Direktlinks zum Bearbeiten** (Lesezeichen setzen lohnt sich):
+
+| Was | Link |
+|---|---|
+| Deine Daten, Kompetenzen, Verfügbarkeit | [`src/data/cv.ts`](https://github.com/janickblumenstein/Porfolio/edit/master/src/data/cv.ts) |
+| Texte der Seiten | [`src/data/site.ts`](https://github.com/janickblumenstein/Porfolio/edit/master/src/data/site.ts) |
+| Projekte (Ordner) | [`src/content/work/`](https://github.com/janickblumenstein/Porfolio/tree/master/src/content/work) |
+
+**Wenn etwas schiefgeht:** Ein Tippfehler im YAML lässt den Build scheitern.
+Das ist ungefährlich — Vercel lässt dann die bisherige Fassung online stehen und
+schickt dir eine Mail. Die Seite geht nie kaputt, sie bleibt einfach auf dem
+letzten funktionierenden Stand, bis du den Fehler korrigierst.
+
+**Zwei Dinge, die beim Tippen auf dem Handy oft schiefgehen:**
+
+* Einrückung in YAML sind **Leerzeichen**, keine Tabulatoren — und die Anzahl
+  muss stimmen. Am einfachsten: ein bestehendes Projekt als Vorlage nehmen.
+* Doppelpunkt plus Leerzeichen trennt Feld und Wert. Steht im Wert selbst ein
+  Doppelpunkt, gehört der Wert in Anführungszeichen.
+
+---
+
 ## Neues Projekt hinzufügen
 
 **Eine einzige Datei anlegen. Sonst nichts.** Du musst das Projekt nirgendwo registrieren, verlinken oder in eine Liste eintragen.

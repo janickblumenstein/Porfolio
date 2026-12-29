@@ -1,0 +1,157 @@
+name: Neues Projekt
+description: Ein Projekt für die Website erfassen — funktioniert auch vom Handy.
+title: 'Neues Projekt'
+labels: ['neues-projekt']
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Fülle aus, was du weisst. **Nur der Titel ist Pflicht**, alles andere
+        kannst du später in der Datei ergänzen.
+
+        Nach dem Absenden legt die Automatik die Projektdatei an und schreibt
+        dir hier eine Antwort mit dem Link dazu.
+
+  - type: input
+    id: titel
+    attributes:
+      label: Titel
+      description: So steht es später auf der Projektkarte.
+      placeholder: Digitale Dokumentenlenkung
+    validations:
+      required: true
+
+  - type: textarea
+    id: kurzbeschreibung
+    attributes:
+      label: Kurzbeschreibung
+      description: Ein bis zwei Sätze. Erscheint unter dem Titel.
+      placeholder: Ablösung der Papier-Freigabe durch einen digitalen Workflow mit revisionssicherer Ablage.
+
+  - type: markdown
+    attributes:
+      value: '### Einordnung — wo ist das entstanden?'
+
+  - type: input
+    id: auftraggeber
+    attributes:
+      label: Auftraggeber
+      description: Bei eigenen Projekten "Eigenprojekt" eintragen.
+      placeholder: Müller Martini AG
+
+  - type: input
+    id: rolle
+    attributes:
+      label: Deine Rolle
+      placeholder: Projektleitung & Umsetzung
+
+  - type: input
+    id: zeitraum
+    attributes:
+      label: Zeitraum
+      placeholder: 2026
+
+  - type: input
+    id: umfang
+    attributes:
+      label: Umfang
+      description: Optional — wie gross war der Nutzerkreis?
+      placeholder: rund 250 Mitarbeitende
+
+  - type: input
+    id: schlagworte
+    attributes:
+      label: Schlagworte
+      description: Mit Komma trennen.
+      placeholder: SharePoint, Power Automate, Reporting
+
+  - type: markdown
+    attributes:
+      value: |
+        ### Wirkung
+
+        Der Teil, den Interviewer zuerst lesen. Trag nur ein, was du belegen
+        kannst — lieber eine echte Zahl als drei geschätzte.
+
+  - type: input
+    id: kennzahl1_zahl
+    attributes:
+      label: Kennzahl 1 — Zahl
+      placeholder: −70 %
+
+  - type: input
+    id: kennzahl1_text
+    attributes:
+      label: Kennzahl 1 — wofür sie steht
+      placeholder: kürzere Durchlaufzeit bis zur Freigabe
+
+  - type: input
+    id: kennzahl2_zahl
+    attributes:
+      label: Kennzahl 2 — Zahl
+      placeholder: rund 250
+
+  - type: input
+    id: kennzahl2_text
+    attributes:
+      label: Kennzahl 2 — wofür sie steht
+      placeholder: Mitarbeitende nutzen die Lösung
+
+  - type: textarea
+    id: vergleiche
+    attributes:
+      label: Vorher / Nachher
+      description: >-
+        Eine Zeile je Punkt, die drei Teile mit einem senkrechten Strich
+        getrennt. Zeilen ohne Striche werden übersprungen.
+      placeholder: |
+        Freigabe | Unterschrift auf Papier | digital mit Protokoll
+        Auffinden | Suche in Ordnern | Volltextsuche
+
+  - type: markdown
+    attributes:
+      value: '### Text und Bild'
+
+  - type: textarea
+    id: text
+    attributes:
+      label: Ausführlicher Text
+      description: >-
+        Markdown. Zwischentitel mit zwei Rauten, z. B. "## Ausgangslage".
+        Kannst du leer lassen und später ergänzen.
+      placeholder: |
+        ## Ausgangslage
+
+        Freigaben liefen über ausgedruckte Formulare.
+
+        ## Lösung
+
+        Ein Workflow in der Power Platform.
+
+  - type: input
+    id: titelbild
+    attributes:
+      label: Titelbild
+      description: >-
+        Pfad zu einem Bild unter public/, z. B. /assets/projects/meins.png.
+        Leer lassen für ein neutrales Platzhalterbild.
+      placeholder: /assets/projects/meins.png
+
+  - type: input
+    id: bildbeschreibung
+    attributes:
+      label: Bildbeschreibung
+      description: Was auf dem Bild zu sehen ist — für Screenreader und Suchmaschinen.
+
+  - type: dropdown
+    id: veroeffentlichen
+    attributes:
+      label: Sofort veröffentlichen?
+      description: >-
+        Als Entwurf angelegt, erscheint das Projekt noch nicht auf der Seite.
+        Du kannst es in Ruhe ansehen und mit einer Zeile freischalten.
+      options:
+        - Nein — als Entwurf anlegen
+        - Ja — direkt auf die Seite
+      default: 0

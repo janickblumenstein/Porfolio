@@ -160,7 +160,12 @@ const hasContent = metrics.length > 0 || comparisons.length > 0;
 		font-weight: 500;
 	}
 
-	/* Auf schmalen Bildschirmen wird aus der Tabelle eine Kartenliste. */
+	/* -------------------------------------------------------------------------
+	   Auf schmalen Bildschirmen wird aus der Tabelle eine Kartenliste.
+	   Label und Wert stehen in einem festen Zweispalter — mit einem
+	   inline-block-Pseudoelement würde ein umbrechender Wert sonst unter das
+	   Label zurückspringen.
+	   ---------------------------------------------------------------------- */
 	@media (max-width: 36em) {
 		.comparisons thead {
 			display: none;
@@ -176,7 +181,7 @@ const hasContent = metrics.length > 0 || comparisons.length > 0;
 		}
 
 		.comparisons tbody tr {
-			padding: 0.75rem 0;
+			padding: 0.9rem 0;
 		}
 
 		.comparisons tbody tr + tr {
@@ -188,13 +193,18 @@ const hasContent = metrics.length > 0 || comparisons.length > 0;
 			border-top: 0;
 		}
 
+		.comparisons tbody th {
+			padding: 0 0 0.4rem;
+		}
+
 		.comparisons td {
-			padding: 0.125rem 0;
+			display: grid;
+			grid-template-columns: 4.5rem 1fr;
+			gap: 0.6rem;
+			padding: 0.15rem 0;
 		}
 
 		.comparisons td::before {
-			display: inline-block;
-			min-width: 5.5rem;
 			color: var(--gray-400);
 			font-weight: 400;
 		}
