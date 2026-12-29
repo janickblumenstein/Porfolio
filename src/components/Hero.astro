@@ -41,8 +41,19 @@ const { align = 'center', tagline, title } = Astro.props;
 	}
 
 	.title {
-		font-size: var(--text-3xl);
+		font-size: var(--text-2xl);
 		color: var(--gray-0);
+		/* Keine automatische Silbentrennung in Seitentiteln: Hier stehen Namen,
+		   und "Ja-nick Blumenstein" ist schlechter als ein früher Zeilenumbruch.
+		   `overflow-wrap` bleibt als Notbremse, damit nichts aus dem Bild ragt. */
+		hyphens: manual;
+		overflow-wrap: break-word;
+	}
+
+	@media (min-width: 37em) {
+		.title {
+			font-size: var(--text-3xl);
+		}
 	}
 
 	@media (min-width: 50em) {

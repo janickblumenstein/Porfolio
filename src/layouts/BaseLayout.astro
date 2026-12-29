@@ -34,7 +34,18 @@ const { title, description } = Astro.props;
 		<style>
 			:root {
 				--_placeholder-bg: linear-gradient(transparent, transparent);
-				--bg-image-main: url('/assets/backgrounds/bg-main-light-800w.jpg');
+
+				/* Die Farbflächen entstehen aus der Akzentfarbe statt aus festen
+				   JPGs. Dadurch folgt der gesamte Seitenhintergrund dem Farbwechsel
+				   in global.css — und es entfällt rund eine Viertelmegabyte Bilder.
+				   Die erste Zeile ist der Rückfall für Browser ohne color-mix. */
+				--bg-image-main: linear-gradient(150deg, var(--accent-light) 0%, transparent 72%);
+				--bg-image-main: linear-gradient(
+					150deg,
+					color-mix(in srgb, var(--accent-light) 34%, transparent) 0%,
+					color-mix(in srgb, var(--accent-regular) 15%, transparent) 32%,
+					transparent 60%
+				);
 				--bg-image-main-curves: url('/assets/backgrounds/bg-main-light.svg');
 				--bg-image-subtle-1: var(--_placeholder-bg);
 				--bg-image-subtle-2: var(--_placeholder-bg);
@@ -48,43 +59,61 @@ const { title, description } = Astro.props;
 			}
 
 			:root.theme-dark {
-				--bg-image-main: url('/assets/backgrounds/bg-main-dark-800w.jpg');
-				--bg-image-main-curves: url('/assets/backgrounds/bg-main-dark.svg');
-				--bg-svg-blend-mode: darken;
+				--bg-image-main: linear-gradient(150deg, var(--accent-regular) 0%, transparent 72%);
+				--bg-image-main: linear-gradient(
+					150deg,
+					color-mix(in srgb, var(--accent-regular) 46%, transparent) 0%,
+					color-mix(in srgb, var(--accent-light) 26%, transparent) 34%,
+					transparent 64%
+				);
+				/* Die Kurvengrafik bringt eigene Farben mit und stanzte gegen den
+				   neuen Verlauf einen harten dunklen Keil ins Bild. Im dunklen
+				   Modus trägt sie nichts bei, was der Verlauf nicht schon leistet. */
+				--bg-image-main-curves: var(--_placeholder-bg);
+				--bg-svg-blend-mode: normal;
 				--bg-blend-mode: lighten;
 			}
 
 			/* These backgrounds are displayed below the fold, so we lazy load them
 			   once the `.loaded` class has been set.  */
 			:root.loaded {
-				--bg-image-subtle-1: url('/assets/backgrounds/bg-subtle-1-light-800w.jpg');
-				--bg-image-subtle-2: url('/assets/backgrounds/bg-subtle-2-light-800w.jpg');
-				--bg-image-footer: url('/assets/backgrounds/bg-footer-light-800w.jpg');
+				--bg-image-subtle-1: radial-gradient(
+					70% 60% at 15% 50%,
+					color-mix(in srgb, var(--accent-light) 26%, transparent) 0%,
+					transparent 70%
+				);
+				--bg-image-subtle-2: radial-gradient(
+					70% 60% at 85% 50%,
+					color-mix(in srgb, var(--accent-regular) 20%, transparent) 0%,
+					transparent 70%
+				);
+				--bg-image-footer: linear-gradient(
+					to top,
+					color-mix(in srgb, var(--accent-light) 40%, transparent) 0%,
+					transparent 65%
+				);
 			}
 			:root.loaded.theme-dark {
-				--bg-image-subtle-1: url('/assets/backgrounds/bg-subtle-1-dark-800w.jpg');
-				--bg-image-subtle-2: url('/assets/backgrounds/bg-subtle-2-dark-800w.jpg');
-				--bg-image-footer: url('/assets/backgrounds/bg-footer-dark-800w.jpg');
+				--bg-image-subtle-1: radial-gradient(
+					70% 60% at 15% 50%,
+					color-mix(in srgb, var(--accent-regular) 34%, transparent) 0%,
+					transparent 70%
+				);
+				--bg-image-subtle-2: radial-gradient(
+					70% 60% at 85% 50%,
+					color-mix(in srgb, var(--accent-light) 30%, transparent) 0%,
+					transparent 70%
+				);
+				--bg-image-footer: linear-gradient(
+					to top,
+					color-mix(in srgb, var(--accent-regular) 52%, transparent) 0%,
+					transparent 65%
+				);
 			}
 
 			@media (min-width: 50em) {
 				:root {
 					--bg-scale: 1;
-					--bg-image-main: url('/assets/backgrounds/bg-main-light-1440w.jpg');
-				}
-				:root.theme-dark {
-					--bg-image-main: url('/assets/backgrounds/bg-main-dark-1440w.jpg');
-				}
-
-				:root.loaded {
-					--bg-image-subtle-1: url('/assets/backgrounds/bg-subtle-1-light-1440w.jpg');
-					--bg-image-subtle-2: url('/assets/backgrounds/bg-subtle-2-light-1440w.jpg');
-					--bg-image-footer: url('/assets/backgrounds/bg-footer-light-1440w.jpg');
-				}
-				:root.loaded.theme-dark {
-					--bg-image-subtle-1: url('/assets/backgrounds/bg-subtle-1-dark-1440w.jpg');
-					--bg-image-subtle-2: url('/assets/backgrounds/bg-subtle-2-dark-1440w.jpg');
-					--bg-image-footer: url('/assets/backgrounds/bg-footer-dark-1440w.jpg');
 				}
 			}
 
