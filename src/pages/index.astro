@@ -174,9 +174,12 @@ const showcaseScenes = homeShowcase.filter((scene) => scene.media);
 	}
 
 	.hero img {
-		aspect-ratio: 5 / 4;
+		/* Das Portrait ist hochkant (960x1441). Im alten Querformat-Rahmen
+		   schnitt `cover` 47 Prozent der Bildhoehe weg - der Kopf endete am
+		   Kinn. Hochkant bleiben Gesicht und Schultern im Bild. */
+		aspect-ratio: 4 / 5;
 		object-fit: cover;
-		object-position: top;
+		object-position: 50% 22%;
 		border-radius: 1.5rem;
 		box-shadow: var(--shadow-md);
 	}

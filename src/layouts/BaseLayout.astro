@@ -46,11 +46,15 @@ const { title, description } = Astro.props;
 					color-mix(in srgb, var(--accent-regular) 15%, transparent) 32%,
 					transparent 60%
 				);
-				--bg-image-main-curves: url('/assets/backgrounds/bg-main-light.svg');
+				/* Die Kurvengrafik der Vorlage war auf das alte Hintergrundbild
+				   abgestimmt. Gegen den jetzigen Verlauf zeichnete sie einen harten
+				   hellen Keil quer durch die Ueberschrift, der wie ein Fehler aussah.
+				   Im dunklen Modus war sie aus demselben Grund schon entfernt. */
+				--bg-image-main-curves: var(--_placeholder-bg);
+				--bg-svg-blend-mode: normal;
 				--bg-image-subtle-1: var(--_placeholder-bg);
 				--bg-image-subtle-2: var(--_placeholder-bg);
 				--bg-image-footer: var(--_placeholder-bg);
-				--bg-svg-blend-mode: overlay;
 				--bg-blend-mode: darken;
 				--bg-image-aspect-ratio: 2.25;
 				--bg-scale: 1.68;
