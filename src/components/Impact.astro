@@ -82,8 +82,12 @@ const hasContent = metrics.length > 0 || comparisons.length > 0;
 
 	.metrics {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
-		gap: 1.5rem;
+		/* Mit 10rem brauchten zwei Spalten 344px, verfuegbar sind auf einem
+		   360px-Telefon aber nur 312px — die Kennzahlen stapelten sich deshalb
+		   untereinander. Mit 8rem passen zwei nebeneinander und sind
+		   vergleichbar, statt einen halben Bildschirm zu fuellen. */
+		grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+		gap: 1.25rem 1rem;
 		list-style: none;
 		margin: 0;
 		padding: 0;
@@ -97,7 +101,9 @@ const hasContent = metrics.length > 0 || comparisons.length > 0;
 
 	.metric-value {
 		font-family: var(--font-brand);
-		font-size: var(--text-3xl);
+		/* In zwei Spalten ist 42px zu gross — mehrwortige Werte wie
+		   "mehrere hundert" zerfielen in drei Zeilen. */
+		font-size: var(--text-xl);
 		font-weight: 600;
 		line-height: 1.05;
 		color: var(--accent-regular);
@@ -166,6 +172,12 @@ const hasContent = metrics.length > 0 || comparisons.length > 0;
 	   inline-block-Pseudoelement würde ein umbrechender Wert sonst unter das
 	   Label zurückspringen.
 	   ---------------------------------------------------------------------- */
+	@media (min-width: 37em) {
+		.metric-value {
+			font-size: var(--text-3xl);
+		}
+	}
+
 	@media (max-width: 36em) {
 		.comparisons thead {
 			display: none;

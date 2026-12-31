@@ -3,14 +3,21 @@ interface Props {
 	title: string;
 	tagline?: string;
 	align?: 'start' | 'center';
+	/**
+	 * Silbentrennung im Titel abschalten. Fuer Personennamen gedacht:
+	 * "Ja-nick Blumenstein" ist falsch. Bei Projekttiteln dagegen ist die
+	 * Trennung noetig, sonst bricht ein langes Wort wie
+	 * "Absenzmanagement" mitten drin um.
+	 */
+	noHyphens?: boolean;
 }
 
-const { align = 'center', tagline, title } = Astro.props;
+const { align = 'center', tagline, title, noHyphens = false } = Astro.props;
 ---
 
 <div class:list={['hero stack gap-4', align]}>
 	<div class="stack gap-2">
-		<h1 class="title">{title}</h1>
+		<h1 class:list={['title', { "no-hyphens": noHyphens }]}>{title}</h1>
 		{tagline && <p class="tagline">{tagline}</p>}
 	</div>
 	<slot />
@@ -41,13 +48,26 @@ const { align = 'center', tagline, title } = Astro.props;
 	}
 
 	.title {
-		font-size: var(--text-2xl);
+		/* Gemessen bei 360px Breite: "Absenzmanagement," braucht bei 34px
+		   353px, verfuegbar sind 312px. Der Browser brach das Wort dann hart
+		   um ("Absenzmanagem / ent"), weil ihm fuer `hyphens: auto` oft das
+		   deutsche Trennwoerterbuch fehlt. Bei 1.75rem passen alle heutigen
+		   Titel in eine Zeile; `overflow-wrap` bleibt die Notbremse, falls
+		   spaeter ein noch laengeres Wort dazukommt. */
+		font-size: 1.75rem;
 		color: var(--gray-0);
-		/* Keine automatische Silbentrennung in Seitentiteln: Hier stehen Namen,
-		   und "Ja-nick Blumenstein" ist schlechter als ein früher Zeilenumbruch.
-		   `overflow-wrap` bleibt als Notbremse, damit nichts aus dem Bild ragt. */
-		hyphens: manual;
+		/* Deutsche Komposita sind laenger als der Platz auf einem Telefon.
+		   Ohne Trennung brach "Absenzmanagement" mitten im Wort um. */
+		hyphens: auto;
+		/* Notbremse, falls ein kuenftiger Titel ein Wort enthaelt, das selbst
+		   getrennt nicht passt. Im Normalfall greift die Silbentrennung
+		   vorher und bricht sauber mit Trennstrich. */
 		overflow-wrap: break-word;
+	}
+
+	/* Namen werden nicht getrennt — "Ja-nick Blumenstein" ist falsch. */
+	.title.no-hyphens {
+		hyphens: manual;
 	}
 
 	@media (min-width: 37em) {
